@@ -78,13 +78,28 @@ async function displayHouse(house) {
 
     const tr = document.createElement('tr');
 
-    // Simbol / stemă
-    const tdSymbol = document.createElement('td');
-    const img = document.createElement('img');
-    img.src = generateSymbolURL(house.coatOfArms, house.name);
-    img.alt = house.name;
-    tdSymbol.appendChild(img);
-    tdSymbol.classList.add('change-highlight');
+const tdSymbol = document.createElement('td');
+
+// Imagine simbol
+const img = document.createElement('img');
+img.src = generateSymbolURL(house.coatOfArms, house.name);
+img.alt = house.name;
+
+// Pictogramă suplimentară
+const icon = document.createElement('span');
+icon.classList.add('icon');
+icon.textContent = '🛡'; // poți schimba cu 👑 sau alt simbol
+
+// Badge status (exemplu simplu, aici poți defini după logica ta)
+const badge = document.createElement('span');
+badge.classList.add('badge', 'active'); // active/inactive/unknown
+badge.textContent = 'Active';
+
+// Adaugăm în td
+tdSymbol.appendChild(icon);
+tdSymbol.appendChild(img);
+tdSymbol.appendChild(badge);
+tdSymbol.classList.add('change-highlight');
 
     // Nume, region, words, titles, seats
     const tdName = document.createElement('td');
